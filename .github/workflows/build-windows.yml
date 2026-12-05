@@ -1,50 +1,49 @@
 # Build JLife cho Windows (file Setup NSIS) và phát hành lên Releases của kho này.
-# Mã nguồn KHÔNG nằm trong kho: nó được để ở một bản phát hành NHÁP (tag "nguon").
-# Bản nháp chỉ chủ kho và máy build thấy, người ngoài không xem hay tải được.
+# Mã nguồn KHÔNG để dạng đọc được trong kho: file nguon/jlife-src.enc đã được mã hoá AES-256,
+# chỉ máy build giải mã được bằng khoá bí mật SRC_KEY (Settings › Secrets › Actions).
+# Mỗi lần đẩy file nguồn mới lên là máy build tự chạy.
 name: Build JLife Windows
 
 on:
+  push:
+    branches: [main]
+    paths: ["nguon/jlife-src.enc"]
   workflow_dispatch:
-    inputs:
-      asset:
-        description: "Tên file nguồn đã mã hoá trong bản nháp 'nguon' (vd jlife-src-0.6.0.tgz)"
-        required: true
 
 permissions:
   contents: write
+
+concurrency:
+  group: build-windows
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Tải mã nguồn từ bản nháp
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: nguon
+
+      - name: Giải mã nguồn
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SRC_KEY: ${{ secrets.SRC_KEY }}
         run: |
-          id=$(gh api repos/${{ github.repository }}/releases --jq '.[] | select(.tag_name=="nguon") | .id')
-          aid=$(gh api repos/${{ github.repository }}/releases/$id/assets --jq '.[] | select(.name=="${{ inputs.asset }}") | .id')
-          gh api -H "Accept: application/octet-stream" repos/${{ github.repository }}/releases/assets/$aid > src.tgz
-          ls -la src.tgz
-
-      - name: Giải nén
-        shell: bash
-        run: |
-          mkdir app
-          tar -xzf src.tgz -C app
-          rm src.tgz
-          ls app
+          mkdir ../app
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:SRC_KEY -in nguon/jlife-src.enc | tar -xz -C ../app
+          ls ../app
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - name: Cài thư viện
-        working-directory: app
+        working-directory: ../app
         run: npm ci
 
       - name: Build và phát hành
-        working-directory: app
+        working-directory: ../app
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx vite build && npx electron-builder --win nsis --x64 --publish always
@@ -52,4 +51,4 @@ jobs:
       - name: Xoá mã nguồn khỏi máy build
         if: always()
         shell: bash
-        run: rm -rf app
+        run: rm -rf ../app
