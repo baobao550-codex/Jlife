@@ -1,0 +1,57 @@
+# Build JLife cho Windows (file Setup NSIS) và phát hành lên Releases của kho này.
+# Mã nguồn KHÔNG nằm trong kho: nó được mã hoá và để ở một bản phát hành nháp (tag "nguon"),
+# chỉ máy build đọc được bằng khoá bí mật SRC_KEY.
+name: Build JLife Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      asset:
+        description: "Tên file nguồn đã mã hoá trong bản nháp 'nguon' (vd jlife-src-0.6.0.enc)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Tải mã nguồn đã mã hoá
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          id=$(gh api repos/${{ github.repository }}/releases --jq '.[] | select(.tag_name=="nguon") | .id')
+          aid=$(gh api repos/${{ github.repository }}/releases/$id/assets --jq '.[] | select(.name=="${{ inputs.asset }}") | .id')
+          gh api -H "Accept: application/octet-stream" repos/${{ github.repository }}/releases/assets/$aid > src.enc
+          ls -la src.enc
+
+      - name: Giải mã
+        shell: bash
+        env:
+          SRC_KEY: ${{ secrets.SRC_KEY }}
+        run: |
+          mkdir app
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:SRC_KEY -in src.enc | tar -xz -C app
+          rm src.enc
+          ls app
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cài thư viện
+        working-directory: app
+        run: npm ci
+
+      - name: Build và phát hành
+        working-directory: app
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx vite build && npx electron-builder --win nsis --x64 --publish always
+
+      - name: Xoá mã nguồn khỏi máy build
+        if: always()
+        shell: bash
+        run: rm -rf app
