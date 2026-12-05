@@ -1,13 +1,13 @@
 # Build JLife cho Windows (file Setup NSIS) và phát hành lên Releases của kho này.
-# Mã nguồn KHÔNG nằm trong kho: nó được mã hoá và để ở một bản phát hành nháp (tag "nguon"),
-# chỉ máy build đọc được bằng khoá bí mật SRC_KEY.
+# Mã nguồn KHÔNG nằm trong kho: nó được để ở một bản phát hành NHÁP (tag "nguon").
+# Bản nháp chỉ chủ kho và máy build thấy, người ngoài không xem hay tải được.
 name: Build JLife Windows
 
 on:
   workflow_dispatch:
     inputs:
       asset:
-        description: "Tên file nguồn đã mã hoá trong bản nháp 'nguon' (vd jlife-src-0.6.0.enc)"
+        description: "Tên file nguồn đã mã hoá trong bản nháp 'nguon' (vd jlife-src-0.6.0.tgz)"
         required: true
 
 permissions:
@@ -17,24 +17,22 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Tải mã nguồn đã mã hoá
+      - name: Tải mã nguồn từ bản nháp
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           id=$(gh api repos/${{ github.repository }}/releases --jq '.[] | select(.tag_name=="nguon") | .id')
           aid=$(gh api repos/${{ github.repository }}/releases/$id/assets --jq '.[] | select(.name=="${{ inputs.asset }}") | .id')
-          gh api -H "Accept: application/octet-stream" repos/${{ github.repository }}/releases/assets/$aid > src.enc
-          ls -la src.enc
+          gh api -H "Accept: application/octet-stream" repos/${{ github.repository }}/releases/assets/$aid > src.tgz
+          ls -la src.tgz
 
-      - name: Giải mã
+      - name: Giải nén
         shell: bash
-        env:
-          SRC_KEY: ${{ secrets.SRC_KEY }}
         run: |
           mkdir app
-          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:SRC_KEY -in src.enc | tar -xz -C app
-          rm src.enc
+          tar -xzf src.tgz -C app
+          rm src.tgz
           ls app
 
       - uses: actions/setup-node@v4
