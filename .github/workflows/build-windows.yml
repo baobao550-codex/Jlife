@@ -31,7 +31,7 @@ jobs:
           SRC_KEY: ${{ secrets.SRC_KEY }}
         run: |
           mkdir ../app
-          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:SRC_KEY -in nguon/jlife-src.enc | tar -xz -C ../app
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass pass:"$(printf %s "$SRC_KEY" | tr -d '\r\n ')" -in nguon/jlife-src.enc | tar -xz -C ../app
           ls ../app
 
       - uses: actions/setup-node@v4
