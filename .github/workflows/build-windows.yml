@@ -42,11 +42,23 @@ jobs:
         working-directory: ../app
         run: npm ci
 
-      - name: Build và phát hành
+      - name: Build file Setup
         working-directory: ../app
+        run: npx vite build && npx electron-builder --win nsis --x64 --publish never
+
+      - name: Phát hành lên Releases
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx vite build && npx electron-builder --win nsis --x64 --publish always
+        run: |
+          V=$(node -p "require('../app/package.json').version")
+          cd ../app/release
+          ls -la
+          gh release delete "v$V" --repo "${{ github.repository }}" --yes --cleanup-tag || true
+          NOTES="$GITHUB_WORKSPACE/nguon/ghi-chu.md"
+          [ -f "$NOTES" ] || { echo "JLife $V" > /tmp/notes.md; NOTES=/tmp/notes.md; }
+          gh release create "v$V" --repo "${{ github.repository }}" --target main --title "JLife $V" --notes-file "$NOTES" --latest \
+            "JLife-Setup-$V.exe" "JLife-Setup-$V.exe.blockmap" latest.yml
 
       - name: Xoá mã nguồn khỏi máy build
         if: always()
