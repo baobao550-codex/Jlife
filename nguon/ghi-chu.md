@@ -1,4 +1,4 @@
-**Có gì mới trong JLife 0.6.2**
-- Lịch học theo từng ngày: lớp thêm vào ngày nào chỉ hiện đúng ngày đó; tích "Lặp lại hằng tuần" nếu muốn lặp
-- Lớp cũ có nhãn "Hằng tuần", bấm vào để chỉ giữ ở ngày đang xem
-- Bảng điểm: Tổng kết và nút thêm học kỳ ghim bên trái, kỳ mới nhất đứng đầu
+**Có gì mới trong JLife 0.6.3**
+- Hàng ngày có Lịch cố định: thêm việc làm mỗi ngày (thời lượng, giờ tự chọn hoặc tự động), JBrian tự xếp vào giờ trống
+- Xếp xong còn trống, JBrian thêm Công việc High có hạn (hạn gần trước, chia phiên nếu cần); tick xong ở Hàng ngày thì Công việc cũng xong
+- Lịch học: số chấm dưới mỗi ngày bằng số lớp của ngày đó
