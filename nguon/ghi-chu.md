@@ -1,3 +1,3 @@
-**Có gì mới trong JLife 0.6.8**
-- Công việc có thêm "Thời gian ước tính": nhập số phút khi thêm việc, bấm ⏱ để sửa; để trống thì JBrian tự ước tính
-- Lịch cố định: tự chọn những việc muốn lấp vào giờ trống; không chọn thì JBrian vẫn tự chọn như cũ
+**Có gì mới trong JLife 0.6.9**
+- Hàng ngày: thêm việc có ô thời gian làm (phút), hiện ngay khoảng giờ, ví dụ 06:00 + 60 phút = 06:00–07:00
+- Mỗi việc trong Hàng ngày hiện giờ bắt đầu và giờ kết thúc
