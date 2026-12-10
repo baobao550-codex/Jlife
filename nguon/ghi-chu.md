@@ -1,4 +1,4 @@
-**Có gì mới trong JLife 0.6.13**
-- Sửa lỗi chèn việc làm lịch bị đẩy qua 24:00 rồi nhảy về 00:xx; không đủ chỗ thì báo và giữ nguyên lịch
-- Khoá giờ: bấm ổ khoá trên mỗi việc để việc đó đứng im khi kéo, chèn, dồn hay JBrian xếp
-- Nút Hoàn tác sau mỗi lần chèn, đổi chỗ, dồn lịch
+**Có gì mới trong JLife 0.6.14**
+- Lịch cố định: sửa lỗi việc ngủ qua đêm (vd 21:30 · 8 tiếng) bị "Tự dồn" thu còn 5 phút, làm buổi tối trông trống mà vẫn báo thiếu giờ
+- Việc bạn đã tự ghi trong Hàng ngày (Gym, Tắm, Tiếng Anh...) không bị JBrian xếp thêm lần nữa và không còn bị tính là thiếu
+- Việc chọn buổi sáng/chiều/tối chỉ xếp trong buổi đó (không đẩy Ăn sáng ra buổi tối), báo rõ khi giờ trống bị chia nhỏ
