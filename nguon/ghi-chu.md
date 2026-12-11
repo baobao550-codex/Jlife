@@ -1,4 +1,5 @@
-**Có gì mới trong JLife 0.6.14**
-- Lịch cố định: sửa lỗi việc ngủ qua đêm (vd 21:30 · 8 tiếng) bị "Tự dồn" thu còn 5 phút, làm buổi tối trông trống mà vẫn báo thiếu giờ
-- Việc bạn đã tự ghi trong Hàng ngày (Gym, Tắm, Tiếng Anh...) không bị JBrian xếp thêm lần nữa và không còn bị tính là thiếu
-- Việc chọn buổi sáng/chiều/tối chỉ xếp trong buổi đó (không đẩy Ăn sáng ra buổi tối), báo rõ khi giờ trống bị chia nhỏ
+**Có gì mới trong JLife 0.6.15**
+- Lịch cố định: ô "Thời gian hoạt động" (giờ dậy → giờ ngủ), JBrian chỉ xếp việc trong khoảng này
+- Bỏ bảng đỏ báo thiếu giờ: việc chưa có chỗ hiện chữ "chưa có chỗ" ngay trong danh sách, mỗi dòng có nút "Bỏ qua" ngày này
+- Báo cáo các ngày tới tự tính lại khi lịch thay đổi, không còn số cũ
+- Hàng ngày: chuột phải vào việc để sửa giờ, số phút, tên, ghi chú; công tắc "Nút sửa" để hiện cây bút
