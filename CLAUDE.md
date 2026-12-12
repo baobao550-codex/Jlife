@@ -34,6 +34,9 @@ Không bao giờ đưa key bí mật (Supabase service_role, payOS, Gmail, `SRC_
 1. Sửa file trong `web/` (thường là `web/index.html`). Giữ các quy tắc ở trên.
 2. Kiểm tra cục bộ như mục trên, chụp ảnh demo gửi Gia Bảo duyệt (quy tắc dự án: xem trước rồi mới phát hành).
 3. Khi Gia Bảo đồng ý, đóng gói: `cd web && zip -qr /tmp/jlife-web.zip .` (zip phải chứa cả `.htaccess`).
+   - **QUAN TRỌNG: `public_html/app/` là web app JLife** (phục vụ ở `app.jlifevn.com`, gói đã dùng hết 3 website nên app nằm trong thư mục con). Deploy archive ghi đè TOÀN BỘ `public_html` và sẽ xoá `app/`. Vì vậy:
+     - Cách an toàn nhất: chỉ tải lên các file đã đổi bằng `hosting_files_upload` (`overwrite: true`, tối đa 8 file / 5 MB mỗi lần), không dùng deploy archive.
+     - Nếu buộc phải deploy archive: đưa bản build web app vào zip ở thư mục `app/` (bản build mới nhất: `jlife/ban-xem-truoc/ban-web/jlife-web-dist.zip` trong Project Files, hỏi thread web app nếu đã có bản mới hơn), rồi kiểm tra `https://app.jlifevn.com/` vẫn chạy sau khi deploy.
 4. Qua Hostinger Connector:
    - `hosting_files_generate-upload-url` với `username=u888719912`, `domain=jlifevn.com` → nhận `url`, `auth_key`, `rest_auth_key` (không in ra, không lưu).
    - Tải zip lên: `scripts/hostinger-tus-upload.sh <url> <auth_key> <rest_auth_key> /tmp/jlife-web.zip jlife-web.zip` (cần POST 201, PATCH 204).
