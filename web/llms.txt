@@ -1,0 +1,26 @@
+# JLife
+
+> JLife là ứng dụng quản lý cuộc sống trên Windows cho học sinh, sinh viên Việt Nam. Slogan: "Sống trọn, sống gọn". Lịch học, việc hằng ngày, công việc, ghi chú, nhạc tập trung và bản tin AI mỗi sáng gọn trong một app.
+
+## Tính năng chính
+- Hàng ngày: xếp việc theo giờ, kéo thả, khoá giờ, tự dồn liền mạch.
+- Học tập: lịch học theo tuần, bảng điểm theo học kỳ, tính GPA.
+- Công việc: việc có hạn, mức độ ưu tiên, thời gian ước tính.
+- Lịch cố định: trợ lý AI JBrian tự xếp lịch cả tuần theo giờ dậy và giờ ngủ.
+- Cây tập trung: cây đa lớn dần qua bốn mùa khi bạn tập trung.
+- Thời sự 6 giờ: bản tin AI tóm tắt tin trong nước và thế giới mỗi sáng.
+- Thư viện, ghi chú, Spotify, HUD nổi trên màn hình, hỗ trợ 2 màn hình.
+
+## Gói và giá
+- Free: miễn phí, dùng mãi, đủ các trang chính.
+- Pro: 49.000đ/tháng hoặc 490.000đ/năm. Dùng thử Pro 3 ngày, thanh toán qua mã QR ngân hàng (payOS).
+
+## Nền tảng
+- Windows 10 và 11, tự cập nhật bản mới. Bản điện thoại và bản web đang được làm.
+- Tài khoản tạo trên web jlifevn.com dùng chung với app.
+
+## Liên kết
+- Trang chủ: https://jlifevn.com/
+- Tải về: https://jlifevn.com/#tai
+- Bảng giá: https://jlifevn.com/#gia
+- Hỏi đáp: https://jlifevn.com/#hoi-dap
