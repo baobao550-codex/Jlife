@@ -55,7 +55,7 @@ nav.top{position:sticky;top:14px;z-index:50;margin-top:14px}
 .bt0{background:none;color:var(--mut);padding:11px 14px;font-weight:700}.bt0:hover{color:var(--ink)}
 .bg{background:var(--g);color:#052e16;box-shadow:0 10px 40px rgba(74,222,128,.4)}.bg:hover{box-shadow:0 14px 50px rgba(74,222,128,.55)}
 .bo{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:var(--ink)}
-.acb .dot{width:8px;height:8px;border-radius:50%;background:#9ca3af;display:none}.acb.in .dot{display:inline-block;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.25)}
+.acb .acn{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acb .dot{width:8px;height:8px;border-radius:50%;background:#9ca3af;display:none}.acb.in .dot{display:inline-block;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.25)}
 .av{width:40px;height:40px;border-radius:50%;background:var(--g);color:#052e16;font-weight:900;display:grid;place-items:center;cursor:pointer;border:0;font-family:inherit;font-size:16px}
 header{position:relative}
 .hero{position:relative;z-index:2;text-align:center;padding-top:80px}
@@ -196,7 +196,7 @@ footer .fl{display:flex;gap:22px}
 <div class="au"><i class="a"></i><i class="b"></i><i class="c"></i></div>
 <nav class="top w"><div class="nv"><a href="#" class="logo"><img src="img/logo.png" alt="">JLife</a>
 <div class="nl"><a href="#tinh-nang">Tính năng</a><a href="#mot-ngay">Một ngày</a><a href="#jbrian">JBrian</a><a href="#gia">Giá</a><a href="#hoi-dap">Hỏi đáp</a></div>
-<div class="nr" id="nr"><button class="btn bw acb" data-open="acc"><span class="dot"></span>Tài khoản</button></div></div></nav>
+<div class="nr" id="nr"><button class="btn bw acb" data-open="acc"><span class="dot"></span><span class="acn">Tài khoản</span></button></div></div></nav>
 
 <div class="hero w">
 <span class="badge rv">🌱 Mới: JBrian tự xếp lịch cố định cho cả tuần</span>
@@ -393,7 +393,7 @@ function fillAcc(){if(!user)return;var u=user,n=(u.fullName||u.username||'?').tr
   document.getElementById('aTrial').style.display=!u.trialEnds&&!pro?'':'none';
   document.getElementById('aBuy').style.display=u.trialEnds&&!paid&&u.role!=='owner'?'':'none';
   document.getElementById('aErr').textContent=''}
-function render(){var nr=document.getElementById('nr'),on=!!(user&&user.emailVerified!==false);nr.querySelector('.acb').classList.toggle('in',on);nr.querySelector('.acb').title=on?(user.fullName||user.username):'Đăng nhập hoặc đăng ký';
+function render(){var nr=document.getElementById('nr'),on=!!(user&&user.emailVerified!==false);nr.querySelector('.acb').classList.toggle('in',on);nr.querySelector('.acb').title=on?(user.fullName||user.username):'Đăng nhập hoặc đăng ký';nr.querySelector('.acn').textContent=on?(user.fullName||user.username):'Tài khoản';
   document.getElementById('proBtn').textContent=!user?'Dùng thử Pro 3 ngày':isPro(user)&&!(user.trialEnds&&user.plan!=='pro')?'Bạn đang dùng Pro':user.trialEnds?'Nâng cấp Pro':'Dùng thử Pro 3 ngày'}
 document.getElementById('aTrial').addEventListener('click',async function(){var b=this;b.disabled=true;var j=await call('start_trial');b.disabled=false;
   if(j.error)return document.getElementById('aErr').textContent=j.error;user=j.user;save();render();fillAcc()});
