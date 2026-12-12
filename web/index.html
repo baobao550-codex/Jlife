@@ -202,7 +202,7 @@ footer .fl{display:flex;gap:22px}
 <span class="badge rv">🌱 Mới: JBrian tự xếp lịch cố định cho cả tuần</span>
 <h1 class="rv d1">Sống trọn,<br><em>sống gọn.</em></h1>
 <p class="lead rv d2">Lịch học, việc cần làm, ghi chú, nhạc tập trung và bản tin sáng. JLife xếp tất cả vào đúng chỗ để bạn chỉ việc sống.</p>
-<div class="cta rv d3"><a class="btn bg" href="https://github.com/baobao550-codex/Jlife/releases/latest">⬇ Tải cho Windows</a><a class="btn bo" href="#mot-ngay">Xem một ngày ›</a></div>
+<div class="cta rv d3"><a class="btn bg dl" href="https://github.com/baobao550-codex/Jlife/releases/download/v0.6.15/JLife-Setup-0.6.15.exe" download>⬇ Tải cho Windows</a><a class="btn bo" href="#mot-ngay">Xem một ngày ›</a></div>
 <p class="note rv d3">Miễn phí · Windows 10/11 · Tự cập nhật bản mới</p>
 </div>
 
@@ -269,7 +269,7 @@ footer .fl{display:flex;gap:22px}
 
 <section id="tai" style="padding-top:0"><div class="w"><div class="dl rv">
 <h2>Sẵn sàng sống trọn, sống gọn?</h2><p class="sub" style="margin:16px auto 0">Tải JLife cho Windows. Đăng nhập cùng tài khoản trên web, app tự cập nhật mỗi khi có bản mới.</p>
-<div class="cta"><a class="btn bg" href="https://github.com/baobao550-codex/Jlife/releases/latest">⬇ Tải cho Windows 10/11</a></div>
+<div class="cta"><a class="btn bg dl" href="https://github.com/baobao550-codex/Jlife/releases/download/v0.6.15/JLife-Setup-0.6.15.exe" download>⬇ Tải cho Windows 10/11</a></div>
 <div class="pl"><div>Sắp có trên<b>Google Play</b></div><div>Sắp có trên<b>App Store</b></div><div>Sắp có<b>Bản web</b></div></div>
 </div></div></section>
 
@@ -311,7 +311,7 @@ footer .fl{display:flex;gap:22px}
 <div class="fm"><div class="err" id="aErr"></div>
 <button class="btn bg" id="aTrial" style="display:none">Dùng thử Pro 3 ngày</button>
 <div class="row2" id="aBuy" style="display:none"><button class="btn bg" data-buy="1">Pro 1 tháng<br>49.000đ</button><button class="btn bo" data-buy="12">Pro 1 năm<br>490.000đ</button></div>
-<a class="btn bo" href="https://github.com/baobao550-codex/Jlife/releases/latest">⬇ Tải app và đăng nhập</a>
+<a class="btn bo dl" href="https://github.com/baobao550-codex/Jlife/releases/download/v0.6.15/JLife-Setup-0.6.15.exe" download>⬇ Tải app và đăng nhập</a>
 <button class="btn bt0" id="aOut">Đăng xuất</button></div>
 </div>
 </div></div>
@@ -405,6 +405,13 @@ document.getElementById('proBtn').addEventListener('click',function(){if(!user){
 render();
 if(sess){call('me').then(function(j){if(j.user){user=j.user;save();render()}})}
 })();
+</script>
+<script>
+// Nut tai: luon tro thang file Setup .exe cua ban moi nhat tren GitHub
+fetch('https://api.github.com/repos/baobao550-codex/Jlife/releases/latest').then(r=>r.ok?r.json():null).then(j=>{
+  const a=j&&(j.assets||[]).find(x=>/^JLife-Setup-[\d.]+\.exe$/.test(x.name));
+  if(a)document.querySelectorAll('a.dl').forEach(e=>e.href=a.browser_download_url);
+}).catch(()=>{});
 </script>
 </body>
 </html>
