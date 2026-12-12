@@ -16,11 +16,13 @@
 - Pro: 49.000đ/tháng hoặc 490.000đ/năm. Dùng thử Pro 3 ngày, thanh toán qua mã QR ngân hàng (payOS).
 
 ## Nền tảng
-- Windows 10 và 11, tự cập nhật bản mới. Bản điện thoại và bản web đang được làm.
+- Windows 10 và 11, tự cập nhật bản mới.
+- Bản web dùng trên trình duyệt: https://app.jlifevn.com/ (cùng tài khoản). Bản điện thoại đang được làm.
 - Tài khoản tạo trên web jlifevn.com dùng chung với app.
 
 ## Liên kết
 - Trang chủ: https://jlifevn.com/
 - Tải về: https://jlifevn.com/#tai
+- Bản web: https://app.jlifevn.com/
 - Bảng giá: https://jlifevn.com/#gia
 - Hỏi đáp: https://jlifevn.com/#hoi-dap
