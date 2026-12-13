@@ -1,5 +1,5 @@
-**Có gì mới trong JLife 0.6.15**
-- Lịch cố định: ô "Thời gian hoạt động" (giờ dậy → giờ ngủ), JBrian chỉ xếp việc trong khoảng này
-- Bỏ bảng đỏ báo thiếu giờ: việc chưa có chỗ hiện chữ "chưa có chỗ" ngay trong danh sách, mỗi dòng có nút "Bỏ qua" ngày này
-- Báo cáo các ngày tới tự tính lại khi lịch thay đổi, không còn số cũ
-- Hàng ngày: chuột phải vào việc để sửa giờ, số phút, tên, ghi chú; công tắc "Nút sửa" để hiện cây bút
+**Có gì mới trong JLife 0.6.16**
+- Giao diện Mùa đông: tông xanh băng giá, tuyết rơi nhẹ phía sau nội dung, tuyết đọng trên khung và logo
+- Cài đặt › Giao diện: chọn Mặc định hoặc Mùa đông, bật tắt tuyết rơi, chọn lượng tuyết Ít / Vừa / Nhiều (lưu theo tài khoản, web cũng giống)
+- Dùng thử Pro còn 3 ngày
+- Quản lý tài khoản: dòng Owner hiện đúng nhãn "Owner"
