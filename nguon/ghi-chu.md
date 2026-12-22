@@ -1,4 +1,6 @@
-**Có gì mới trong JLife 0.6.17**
-- Hàng ngày: sửa giờ một việc thì việc đó tự khoá giờ, Tự dồn không kéo về giờ cũ nữa
-- Quản lý tài khoản (Owner): cột Trực tuyến cho biết ai Đang online, ai Offline và hoạt động lần cuối lúc nào; cột Tài khoản (Bình thường / Đã khóa); ô tổng Đang online
-- Tuổi không còn hiện số âm khi ngày sinh sai; Đăng ký báo lỗi nếu nhập năm sinh không hợp lý
+**Có gì mới trong JLife 0.6.18**
+- Công việc: tab Quy trình mới để quản lý dự án video qua 5 bước Kịch bản, Voice, Vẽ, Dựng, Đăng, mỗi bước một ô tích
+- Dán cả danh sách kịch bản một lần, tự bỏ tên trùng, mỗi dự án có mã riêng
+- Lọc theo bước đang chờ, báo dự án bị sót bước, tích nhiều dự án cùng lúc, có Hoàn tác
+- Tích đủ 5 ô thì dự án tự vào Lưu trữ, bấm Khôi phục để đưa lại
+- Đồng bộ nhẹ hơn: không có gì đổi thì không tải lại toàn bộ dữ liệu
