@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'vn.jlife.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'vn.jlife.app'
+        minSdk 26
+        targetSdk 36
+        versionCode 1      // tăng 1 mỗi lần phát hành APK mới
+        versionName '1.0.0'
+    }
+    buildFeatures { buildConfig true }
+    buildTypes {
+        // Bản release để chưa ký: ký ngoài kho bằng khoá riêng (xem README.md)
+        release { minifyEnabled true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
