@@ -1,10 +1,11 @@
 # CLAUDE.md – JLife
 
-Kho này có 2 phần:
+Kho này có 3 phần:
 
 | Thư mục | Là gì | Phát hành ở đâu |
 |---|---|---|
 | `nguon/jlife-src.enc` + `.github/workflows/build-windows.yml` | App máy tính JLife (Electron), nguồn đã mã hoá (secret `SRC_KEY`) | GitHub Actions build bản Setup lên Releases khi file `.enc` đổi trên `main` |
+| `android/` + `.github/workflows/build-android.yml` | App Android JLife (mở bản web toàn màn hình), xem `android/README.md` | File APK đã ký ở `web/tai/`, nút "Tải cho Android" trên jlifevn.com |
 | `web/` | Web giới thiệu JLife (HTML tĩnh) | Hostinger Web Hosting, tên miền **https://jlifevn.com** |
 
 Không bao giờ đưa key bí mật (Supabase service_role, payOS, Gmail, `SRC_KEY`...) vào `web/` hoặc vào Git. Ngoại lệ duy nhất: khoá **anon** công khai của Supabase trong `web/index.html` (giống app, ai cũng xem được, quyền do Edge Function kiểm soát).

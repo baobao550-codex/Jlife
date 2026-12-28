@@ -1,6 +1,6 @@
 # JLife
 
-> JLife là ứng dụng quản lý cuộc sống trên Windows cho học sinh, sinh viên Việt Nam. Slogan: "Sống trọn, sống gọn". Lịch học, việc hằng ngày, công việc, ghi chú, nhạc tập trung và bản tin AI mỗi sáng gọn trong một app.
+> JLife là ứng dụng quản lý cuộc sống trên Windows, Android và web cho học sinh, sinh viên Việt Nam. Slogan: "Sống trọn, sống gọn". Lịch học, việc hằng ngày, công việc, ghi chú, nhạc tập trung và bản tin AI mỗi sáng gọn trong một app.
 
 ## Tính năng chính
 - Hàng ngày: xếp việc theo giờ, kéo thả, khoá giờ, tự dồn liền mạch.
@@ -17,7 +17,8 @@
 
 ## Nền tảng
 - Windows 10 và 11, tự cập nhật bản mới.
-- Bản web dùng trên trình duyệt: https://app.jlifevn.com/ (cùng tài khoản). Bản điện thoại đang được làm.
+- Android 8 trở lên (điện thoại, máy tính bảng): https://jlifevn.com/tai/JLife-1.0.0.apk
+- Bản web dùng trên trình duyệt: https://app.jlifevn.com/ (cùng tài khoản).
 - Tài khoản tạo trên web jlifevn.com dùng chung với app.
 
 ## Liên kết
