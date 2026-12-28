@@ -19,7 +19,16 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   d.setDefaultTimeout(20000);
   const sh = async (c) => (await d.shell(c)).toString();
   // Chụp bằng adb: ảnh lớn qua kênh của Playwright hay làm rớt kết nối máy ảo
-  const shot = async (n) => fs.writeFileSync(`${OUT}/${kind}-${n}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 5e7 }));
+  const adb = (...a) => execFileSync('adb', a, { maxBuffer: 5e7, timeout: 30000 });
+  const shot = async (n) => {
+    for (let i = 0; ; i++) {
+      try { fs.writeFileSync(`${OUT}/${kind}-${n}.png`, adb('exec-out', 'screencap', '-p')); return; } catch (e) {
+        console.log('chụp lỗi', n, i, String(e.message).trim());
+        if (i === 5) throw e;
+        await wait(5000); try { adb('wait-for-device'); console.log('uptime', adb('shell', 'uptime').toString().trim()); } catch (x) { console.log(String(x.message).trim()); }
+      }
+    }
+  };
   const top = async () => ((await sh('dumpsys activity activities')).match(/(?:topResumedActivity|ResumedActivity)[=:].*?(\S+\/\S+)/) || [])[1] || '';
   const res = {}; const ok = (k, v) => { res[k] = v; console.log(k, '=>', v); };
   // 1) Chưa có mạng lần đầu
@@ -80,4 +89,5 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await sh(`am start -W -n ${PKG}/.MainActivity`); await wait(9000); await shot('7-mat-mang-van-mo');
   await sh('cmd connectivity airplane-mode disable');
   process.exit(0);
-})().catch(async (e) => { console.error(e); process.exit(1); });
+})().catch(async (e) => { console.error(e);
+  try { fs.writeFileSync(`${OUT}/${kind}-logcat.txt`, execFileSync('adb', ['logcat', '-d', '-b', 'main,system,crash'], { maxBuffer: 2e8, timeout: 30000 })); } catch (x) { console.log(String(x.message)); } process.exit(1); });
