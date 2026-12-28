@@ -8,7 +8,7 @@ const day = new Date(Date.now() + 0).toLocaleDateString('en-CA');
 const user = { id: 'u1', username: 'minhanh', fullName: 'Minh Anh', email: 'demo@example.com', role: 'user', plan: 'pro', emailVerified: true, planUntil: Date.now() + 9e10 };
 const T = Date.now();
 const data = {
-  daily: [['06:30', '07:00', 'Chạy bộ công viên'], ['08:00', '09:30', 'Viết báo cáo tuần'], ['14:00', '15:00', 'Học tiếng Anh'], ['20:00', '20:30', 'Đọc sách']].map(([time, end, text], i) => ({ id: 'd' + i, date: day, time, end, text, title: text, done: i < 1, createdAt: T })),
+  daily: [['06:30', '07:00', 'Chạy bộ công viên'], ['08:00', '09:30', 'Viết báo cáo tuần'], ['14:00', '15:00', 'Học tiếng Anh'], ['20:00', '20:30', 'Đọc sách']].map(([time, end, text], i) => ({ id: 'd' + i, date: day, time, end, name: text, note: "", done: i < 1, createdAt: T })),
   books: [{ id: 'b1', title: 'Sổ tay người mới viết', author: 'Đặng Khôi', cover: '', status: 'reading', at: T, doneAt: 0, notes: [{ id: 'n1', text: 'Viết trước, sửa sau.', page: 12, star: true, ok: 0, at: T }] }],
   _t: { daily: 1, books: 1 }
 };

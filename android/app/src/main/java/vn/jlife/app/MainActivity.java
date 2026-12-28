@@ -104,7 +104,7 @@ public class MainActivity extends Activity {
 
     /** Link ngoài JLife (trang thanh toán, báo, YouTube…) mở bằng trình duyệt hoặc app tương ứng. */
     private void openOutside(Uri u) {
-        String sc = u.getScheme() == null ? "" : u.getScheme().toLowerCase();
+        String sc = u.getScheme() == null ? "" : u.getScheme().toLowerCase(java.util.Locale.ROOT);
         if (sc.equals("file") || sc.equals("content") || sc.equals("javascript") || sc.equals("intent") || sc.equals("data") || sc.equals("about")) return;
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, u).addCategory(Intent.CATEGORY_BROWSABLE));
