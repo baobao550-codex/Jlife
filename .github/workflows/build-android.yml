@@ -62,17 +62,3 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "anh-${{ matrix.kind }}", path: out }
-
-  # Gom APK chưa ký và ảnh chụp vào một bản nháp Releases (chỉ chủ kho thấy) để tải về ký, xong thì xoá
-  luu:
-    needs: thu
-    if: always() && needs.thu.result != 'skipped'
-    runs-on: ubuntu-latest
-    permissions: { contents: write }
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { path: all }
-      - run: |
-          (cd all && zip -qr ../ket-qua.zip .)
-          gh release create "android-thu-${{ github.run_id }}" ket-qua.zip --repo "${{ github.repository }}" --draft --latest=false --title "Android thử ${{ github.run_id }}" --notes "Bản nháp của máy build, không phát hành."
-        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }

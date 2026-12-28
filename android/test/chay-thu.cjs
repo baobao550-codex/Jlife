@@ -34,7 +34,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // 1) Chưa có mạng lần đầu
   await sh('cmd connectivity airplane-mode enable'); await wait(4000);
   await sh(`am start -W -n ${PKG}/.MainActivity`); await wait(6000); await shot('0-chua-co-mang');
-  await sh('cmd connectivity airplane-mode disable'); await wait(12000);
+  await sh('cmd connectivity airplane-mode disable');
+  for (let i = 0; i < 30 && !/1 received/.test(await sh('ping -c1 -W2 app.jlifevn.com 2>&1')) && !/bytes from/.test(await sh('ping -c1 -W2 jlifevn.com 2>&1')); i++) await wait(2000);
+  await wait(3000);
   await sh(`am force-stop ${PKG}`);
   await sh(`am start -W -n ${PKG}/.MainActivity`); await wait(15000);
   await shot('1-dang-nhap');
