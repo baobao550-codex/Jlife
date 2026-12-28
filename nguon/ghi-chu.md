@@ -1,6 +1,5 @@
-**Có gì mới trong JLife 0.6.18**
-- Công việc: tab Quy trình mới để quản lý dự án video qua 5 bước Kịch bản, Voice, Vẽ, Dựng, Đăng, mỗi bước một ô tích
-- Dán cả danh sách kịch bản một lần, tự bỏ tên trùng, mỗi dự án có mã riêng
-- Lọc theo bước đang chờ, báo dự án bị sót bước, tích nhiều dự án cùng lúc, có Hoàn tác
-- Tích đủ 5 ô thì dự án tự vào Lưu trữ, bấm Khôi phục để đưa lại
-- Đồng bộ nhẹ hơn: không có gì đổi thì không tải lại toàn bộ dữ liệu
+**Có gì mới trong JLife 0.6.20**
+- Giao diện Mùa xuân mới trong Cài đặt › Giao diện: nền tím mận ấm, cành hoa nở và cánh hoa bay theo gió
+- Chọn hoa đào, hoa mai hoặc cả hai, chỉnh lượng cánh hoa hoặc tắt hẳn
+- Ngày 01/01/2027, ai đang dùng giao diện Mùa đông sẽ tự chuyển sang Mùa xuân. Muốn giữ Mùa đông thì chọn lại trong Cài đặt
+- Cây để chế độ Tự động cũng sang xuân khi dùng giao diện Mùa xuân
