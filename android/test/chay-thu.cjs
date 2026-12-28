@@ -41,6 +41,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await sh(`am start -W -n ${PKG}/.MainActivity`); await wait(15000);
   await shot('1-dang-nhap');
   const wv = await d.webView({ pkg: PKG }); const p = await wv.page();
+  // Mạng máy ảo có khi lên chậm: tải lại tới khi vào được trang
+  for (let i = 0; i < 12 && p.url().startsWith('chrome-error'); i++) { await wait(5000); await p.goto('https://app.jlifevn.com/').catch(() => {}); }
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   ok('url', p.url()); ok('ua', await p.evaluate(() => navigator.userAgent));
   ok('manHinh', (await sh('wm size; wm density; dumpsys window displays | grep cur=')).trim()); ok('khung', await p.evaluate(() => innerWidth + 'x' + innerHeight + ' dpr ' + devicePixelRatio));
@@ -61,7 +63,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const full = await p.evaluate(() => innerHeight);
   await d.input.press('Unknown').catch(() => {});
   const box = await p.evaluate(() => { const t = [...document.querySelectorAll('textarea')].pop(); if (!t) return null; const r = t.getBoundingClientRect(); return [(r.left + r.width / 2) * devicePixelRatio, (r.top + r.height / 2) * devicePixelRatio]; });
-  const bar = kind === 'pad' ? 48 : 60;
+  const bar = kind === 'pad' ? 48 : 136; // chiều cao thanh trạng thái (px)
   if (box) { await sh(`input tap ${Math.round(box[0])} ${Math.round(box[1] + bar)}`); await wait(4000);
     ok('banPhim', await p.evaluate((f) => ({ truoc: f, sau: innerHeight, dayO: Math.round(document.activeElement.getBoundingClientRect().bottom), dangGo: document.activeElement.tagName }), full)); await shot('5-ban-phim');
     if (/mInputShown=true/.test(await sh('dumpsys input_method'))) { await sh('input keyevent 4'); await wait(1500); } }
