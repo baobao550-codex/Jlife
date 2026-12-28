@@ -1,0 +1,5 @@
+# JLife - https://jlifevn.com
+User-agent: *
+Allow: /
+
+Sitemap: https://jlifevn.com/sitemap.xml
