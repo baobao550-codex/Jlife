@@ -17,7 +17,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const [d] = await _android.devices();
   d.setDefaultTimeout(20000);
   const sh = async (c) => (await d.shell(c)).toString();
-  const shot = (n) => d.screenshot({ path: `${OUT}/${kind}-${n}.png` });
+  const shot = async (n) => {
+    for (let i = 0; i < 4; i++) { // máy ảo đôi khi chụp lỗi lần đầu
+      try { await d.screenshot({ path: `${OUT}/${kind}-${n}.png` }); return; } catch (e) { if (i === 3) throw e; await wait(2000); }
+    }
+  };
   const top = async () => ((await sh('dumpsys activity activities')).match(/(?:topResumedActivity|ResumedActivity)[=:].*?(\S+\/\S+)/) || [])[1] || '';
   const res = {}; const ok = (k, v) => { res[k] = v; console.log(k, '=>', v); };
   // 1) Chưa có mạng lần đầu
@@ -30,7 +34,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const wv = await d.webView({ pkg: PKG }); const p = await wv.page();
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   ok('url', p.url()); ok('ua', await p.evaluate(() => navigator.userAgent));
-  ok('manHinh', (await sh('wm size; wm density; dumpsys window displays | grep -m1 cur=')).trim()); ok('khung', await p.evaluate(() => innerWidth + 'x' + innerHeight + ' dpr ' + devicePixelRatio));
+  ok('manHinh', (await sh('wm size; wm density; dumpsys window displays | grep cur=')).trim()); ok('khung', await p.evaluate(() => innerWidth + 'x' + innerHeight + ' dpr ' + devicePixelRatio));
   ok('serviceWorker', await p.evaluate(() => navigator.serviceWorker.ready.then(() => true)));
   // 2) Đăng nhập giả
   await p.route((u) => /supabase\.co/.test(u.href), (r) => {

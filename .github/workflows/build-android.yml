@@ -35,8 +35,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { kind: phone, size: 1080x2400, density: 420 }
-          - { kind: pad, size: 1600x2560, density: 320 }
+          - { kind: phone, profile: pixel_7 }
+          - { kind: pad, profile: pixel_tablet } # 2560x1600, cùng cỡ Redmi Pad 2
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: android }
@@ -51,11 +51,11 @@ jobs:
           api-level: 35
           arch: x86_64
           target: google_apis
+          profile: ${{ matrix.profile }}
           ram-size: 4096M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
-            adb shell wm size ${{ matrix.size }} && adb shell wm density ${{ matrix.density }} && sleep 5
             adb install $(find apk -name '*debug.apk')
             NODE_PATH=$PWD/node_modules timeout 600 node android/test/chay-thu.cjs ${{ matrix.kind }}
       - if: always()
