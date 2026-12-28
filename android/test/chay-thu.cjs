@@ -2,6 +2,7 @@
 // chụp màn hình và kiểm tra các phần riêng của Android.
 const { _android } = require('playwright');
 const fs = require('fs');
+const { execFileSync } = require('child_process');
 const kind = process.argv[2]; const OUT = 'out'; fs.mkdirSync(OUT, { recursive: true });
 const PKG = 'vn.jlife.app';
 const day = new Date(Date.now() + 0).toLocaleDateString('en-CA');
@@ -17,11 +18,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const [d] = await _android.devices();
   d.setDefaultTimeout(20000);
   const sh = async (c) => (await d.shell(c)).toString();
-  const shot = async (n) => {
-    for (let i = 0; i < 4; i++) { // máy ảo đôi khi chụp lỗi lần đầu
-      try { await d.screenshot({ path: `${OUT}/${kind}-${n}.png` }); return; } catch (e) { if (i === 3) throw e; await wait(2000); }
-    }
-  };
+  // Chụp bằng adb: ảnh lớn qua kênh của Playwright hay làm rớt kết nối máy ảo
+  const shot = async (n) => fs.writeFileSync(`${OUT}/${kind}-${n}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 5e7 }));
   const top = async () => ((await sh('dumpsys activity activities')).match(/(?:topResumedActivity|ResumedActivity)[=:].*?(\S+\/\S+)/) || [])[1] || '';
   const res = {}; const ok = (k, v) => { res[k] = v; console.log(k, '=>', v); };
   // 1) Chưa có mạng lần đầu
