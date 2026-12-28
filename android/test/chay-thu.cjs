@@ -15,7 +15,7 @@ const data = {
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
   const [d] = await _android.devices();
-  d.setDefaultTimeout(60000);
+  d.setDefaultTimeout(20000);
   const sh = async (c) => (await d.shell(c)).toString();
   const shot = (n) => d.screenshot({ path: `${OUT}/${kind}-${n}.png` });
   const top = async () => ((await sh('dumpsys activity activities')).match(/(?:topResumedActivity|ResumedActivity)[=:].*?(\S+\/\S+)/) || [])[1] || '';
@@ -30,7 +30,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const wv = await d.webView({ pkg: PKG }); const p = await wv.page();
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   ok('url', p.url()); ok('ua', await p.evaluate(() => navigator.userAgent));
-  ok('khung', await p.evaluate(() => innerWidth + 'x' + innerHeight + ' dpr ' + devicePixelRatio));
+  ok('manHinh', (await sh('wm size; wm density; dumpsys window displays | grep -m1 cur=')).trim()); ok('khung', await p.evaluate(() => innerWidth + 'x' + innerHeight + ' dpr ' + devicePixelRatio));
   ok('serviceWorker', await p.evaluate(() => navigator.serviceWorker.ready.then(() => true)));
   // 2) Đăng nhập giả
   await p.route((u) => /supabase\.co/.test(u.href), (r) => {
@@ -45,7 +45,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await nav('Hàng ngày'); await shot('3-hang-ngay');
   await nav('Đọc sách'); await shot('4-doc-sach');
   // 3) Bàn phím không che ô nhập
-  await nav('JBrian').catch(() => nav('Hỏi JBrian')).catch(async () => { console.log('mục:', await p.evaluate(() => [...document.querySelectorAll('.jl-side button')].map((x) => x.textContent))); });
+  await nav(kind === 'pad' ? 'Hỏi AI' : 'JBrian').catch((e) => console.log(e.message, 'mục:'));
   const full = await p.evaluate(() => innerHeight);
   await d.input.press('Unknown').catch(() => {});
   const box = await p.evaluate(() => { const t = [...document.querySelectorAll('textarea')].pop(); if (!t) return null; const r = t.getBoundingClientRect(); return [(r.left + r.width / 2) * devicePixelRatio, (r.top + r.height / 2) * devicePixelRatio]; });
@@ -64,13 +64,13 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok('linkNgoaiTop', await top()); ok('jlifeVanO', p.url());
   await sh(`am start -W -n ${PKG}/.MainActivity`); await wait(2000);
   // 6) Chọn ảnh
-  await p.evaluate(() => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/png,image/jpeg'; document.body.append(i); i.id = 'tf'; });
-  await p.click('#tf').catch((e) => console.log(e.message)); await wait(4000); ok('chonAnhTop', await top()); await sh('input keyevent 4'); await wait(1500);
+  await p.evaluate(() => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/png,image/jpeg'; document.body.append(i); i.id = 'tf'; i.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:50vh;z-index:99999;background:#fff'; });
+  const [W, H] = (await sh('wm size')).match(/(\d+)x(\d+)\s*$/).slice(1).map(Number); await sh(`input tap ${Math.round(W * 0.15)} ${Math.round(H * 0.2)}`); await wait(4000); await shot('8-chon-anh'); ok('chonAnhTop', await top()); await sh('input keyevent 4'); await wait(1500);
   await p.evaluate(() => document.getElementById('tf').remove());
   // 7) Xoay màn hình
-  await sh('settings put system accelerometer_rotation 0'); await sh('settings put system user_rotation 1'); await wait(4000);
+  await sh('wm user-rotation lock 1'); await wait(4000);
   ok('xoay', await p.evaluate(() => innerWidth + 'x' + innerHeight)); await shot('6-xoay');
-  await sh('settings put system user_rotation 0'); await wait(2000);
+  await sh('wm user-rotation lock 0'); await wait(2000);
   ok('loiTrang', errs);
   fs.writeFileSync(`${OUT}/${kind}.json`, JSON.stringify(res, null, 1));
   // 8) Đã mở một lần thì mất mạng vẫn mở được
