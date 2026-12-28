@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0B1215</color>
+    <color name="icon_bg">#162225</color>
+    <string name="daily">Hàng ngày</string>
+    <string name="ask">Hỏi JBrian</string>
+    <style name="JLife" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:colorAccent">#6FDC8C</item>
+    </style>
+</resources>

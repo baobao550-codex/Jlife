@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="daily" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/daily">
+        <intent android:action="vn.jlife.app.OPEN" android:targetPackage="vn.jlife.app" android:targetClass="vn.jlife.app.MainActivity"><extra android:name="p" android:value="daily" /></intent>
+    </shortcut>
+    <shortcut android:shortcutId="ask" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/ask">
+        <intent android:action="vn.jlife.app.OPEN" android:targetPackage="vn.jlife.app" android:targetClass="vn.jlife.app.MainActivity"><extra android:name="p" android:value="ask" /></intent>
+    </shortcut>
+</shortcuts>
