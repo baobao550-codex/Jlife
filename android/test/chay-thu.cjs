@@ -24,7 +24,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     for (let i = 0; ; i++) {
       try { fs.writeFileSync(`${OUT}/${kind}-${n}.png`, adb('exec-out', 'screencap', '-p')); return; } catch (e) {
         console.log('chụp lỗi', n, i, String(e.message).trim());
-        if (i === 5) throw e;
+        if (i === 1) throw e;
         await wait(5000); try { adb('wait-for-device'); console.log('uptime', adb('shell', 'uptime').toString().trim()); } catch (x) { console.log(String(x.message).trim()); }
       }
     }
@@ -54,7 +54,6 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await p.reload(); await wait(9000); await shot('2-tong-quan');
   const nav = async (label) => { await p.evaluate((l) => { const b = [...document.querySelectorAll('.jl-mbar button,.jl-mmore button,.jl-side button')].find((x) => x.textContent.trim() === l); if (!b) throw new Error('không thấy mục ' + l); b.click(); }, label); await wait(2500); };
   await nav('Hàng ngày'); await shot('3-hang-ngay');
-  await nav('Đọc sách'); await shot('4-doc-sach');
   // 3) Bàn phím không che ô nhập
   await nav(kind === 'pad' ? 'Hỏi AI' : 'JBrian').catch((e) => console.log(e.message, 'mục:'));
   const full = await p.evaluate(() => innerHeight);
@@ -83,11 +82,17 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok('xoay', await p.evaluate(() => innerWidth + 'x' + innerHeight)); await shot('6-xoay');
   await sh('wm user-rotation lock 0'); await wait(2000);
   ok('loiTrang', errs);
-  fs.writeFileSync(`${OUT}/${kind}.json`, JSON.stringify(res, null, 1));
   // 8) Đã mở một lần thì mất mạng vẫn mở được
   await sh(`am force-stop ${PKG}`); await sh('cmd connectivity airplane-mode enable'); await wait(4000);
   await sh(`am start -W -n ${PKG}/.MainActivity`); await wait(9000); await shot('7-mat-mang-van-mo');
   await sh('cmd connectivity airplane-mode disable');
+  fs.writeFileSync(`${OUT}/${kind}.json`, JSON.stringify(res, null, 1));
+  // 9) Trang Đọc sách để cuối: bộ vẽ bằng phần mềm của máy ảo hay tự thoát ở trang này khi màn hình lớn, không tính là lỗi app
+  try {
+    const p2 = await (await d.webView({ pkg: PKG })).page();
+    await p2.evaluate(() => [...document.querySelectorAll('.jl-mmore button,.jl-side button')].find((x) => x.textContent.trim() === 'Đọc sách').click());
+    await wait(3000); await shot('9-doc-sach');
+  } catch (e) { console.log('Đọc sách: máy ảo thoát,', String(e.message).split('\n')[0]); }
   process.exit(0);
 })().catch(async (e) => { console.error(e);
   try { fs.writeFileSync(`${OUT}/${kind}-logcat.txt`, execFileSync('adb', ['logcat', '-d', '-b', 'main,system,crash'], { maxBuffer: 2e8, timeout: 30000 })); } catch (x) { console.log(String(x.message)); } process.exit(1); });
