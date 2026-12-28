@@ -1,5 +1,6 @@
 package vn.jlife.app;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -241,8 +242,10 @@ public class MainActivity extends Activity {
         web.evaluateJavascript(BACK_JS, r -> { if (!"\"ok\"".equals(r)) moveTaskToBack(true); });
     }
 
+    // Android 12 trở xuống; từ Android 13 đã đăng ký OnBackInvokedCallback ở onCreate
     @Override
     @SuppressWarnings("deprecation")
+    @SuppressLint("GestureBackNavigation")
     public void onBackPressed() { back(); }
 
     @Override
